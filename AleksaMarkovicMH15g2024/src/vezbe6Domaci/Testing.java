@@ -1,4 +1,4 @@
-package vezbe6;
+package vezbe6Domaci;
 
 public class Testing {
 	
