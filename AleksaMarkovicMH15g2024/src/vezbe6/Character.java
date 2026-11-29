@@ -1,23 +1,71 @@
 package vezbe6;
 
-public class Character {
-	private String name;
-	private int health;
-	private int baseDmg;
+
+public abstract class Character {
+	protected String name;
+	protected int health;
+	protected int baseDmg;
 	
 	
+	
+	public Character(String name,int health,int baseDmg) {
+		super();
+		this.name = name;
+		this.health=health;
+		this.baseDmg=baseDmg;
+	}
+
+
+
 	public void attack(Character defender) {
-		int prom=(int)Math.random()*100;
+		int prom=(int)(Math.random()*100);
 		if(prom>25) {
-		takeDamage(baseDmg);
+			System.out.println(name+" :Uspesan pokusaj napada");
+			defender.takeDamage(baseDmg);
+		}
+		else {
+			System.out.println(name+ " :Neuspesan pokusaj napada");
+		}
+		if(defender.isAlive()) {
+			defender.retaliate(this);
+		}
+		
+	}
+	
+	public void retaliate(Character attacker) {
+		int prom=(int)(Math.random()*100);
+		if(prom>40) {
+		System.out.println(toString()+"se uspesno osvetio");
+		attacker.takeDamage(baseDmg);
+		}
+		else {
+			System.out.println(name+" Neuspesan pokusaj osvete");
 		}
 	}
 	
-	 
+	public boolean isAlive() {
+		
+		return (health>0); 
+	}
+			
+		
 	
-	public void takeDamage(double baseDmg) {
+	
+	public void takeDamage(int baseDmg) {
 		
 		health-=baseDmg;
+		if(!isAlive()) {
+			System.out.printf("%s je ubijen\n",name);
+		}
+		else {
+		System.out.println(toString()+"je stanje posle primljenog demaga");
+		}
+	}
+	
+	@Override
+	public String toString() {
+		
+		return String.format("%s sa: %d healtha i base damageom: %d ",name,health,baseDmg);
 	}
 	
 	public String getName() {
@@ -39,16 +87,8 @@ public class Character {
 		this.baseDmg = baseDmg;
 	}
 	
-	public boolean isAlive(int health) {
-		
-		if(health<=0)return false;
-		return true;
-	}
 	
-	public void retalitate(Character attacker) {
-		int prom=(int)Math.random()*100;
-		if(prom>40) {
-		takeDamage(baseDmg);
-		}
-	}
+	
+	
+	
 }
