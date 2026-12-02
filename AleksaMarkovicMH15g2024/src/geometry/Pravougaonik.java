@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Pravougaonik extends Shape{
 	private Point upperLeft;
 	private int width;
@@ -98,6 +100,12 @@ public class Pravougaonik extends Shape{
 	public double circumference() {
 		System.out.println("Obim je:");
 		return 2*width+2*height;
+	}
+
+	@Override
+	public void draw(Graphics g) {
+		// TODO Auto-generated method stub
+		g.drawRect(upperLeft.getX(), upperLeft.getY(), width, height);
 	}
 	
 }

@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Circle extends Shape {
 	protected Point center;
 	protected int radius;
@@ -90,6 +92,12 @@ public class Circle extends Shape {
 	}
 	public void setRadius(int radius) {
 		this.radius = radius;
+	}
+
+	@Override
+	public void draw(Graphics g) {
+		// TODO Auto-generated method stub
+		g.drawOval(center.getX()-radius, center.getY()-radius, radius*2, radius*2);
 	}
 	
 	
